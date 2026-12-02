@@ -1975,6 +1975,177 @@ export const WRITING_EXERCISES: WritingExercise[] = [
       }
     ],
     writingTip: 'Frase clave de compras: teclea "ja kore wo kudasai".'
+  },
+  {
+    id: 'w-sent-8',
+    lesson: 3,
+    category: 'sentences',
+    difficulty: 2,
+    promptEs: '¿De dónde es este vino? (練習B-7)',
+    contextHint: 'Usa これ + は + どこ + の + ワイン (o わいん) + ですか.',
+    formula: 'これ + は + どこ + の + ワイン + ですか',
+    targetJp: 'これは どこの ワインですか。',
+    targetKana: 'これは どこの ワインですか。',
+    targetRomaji: 'kore wa doko no wain desu ka',
+    acceptedAnswers: ['これはどこのワインですか', 'これはどこのわいんですか'],
+    focusParticle: 'の',
+    focusDemonstrative: 'これ',
+    breakdown: [
+      {
+        text: 'これは',
+        kana: 'これは',
+        romaji: 'kore wa',
+        role: 'Demostrativo + は',
+        meaning: 'esto',
+        highlight: 'demonstrative'
+      },
+      {
+        text: 'どこの',
+        kana: 'どこの',
+        romaji: 'doko no',
+        role: 'Origen',
+        meaning: 'de dónde',
+        highlight: 'particle'
+      },
+      {
+        text: 'ワインですか',
+        kana: 'ワインですか',
+        romaji: 'wain desu ka',
+        role: 'Producto + Pregunta',
+        meaning: '¿es vino?',
+        highlight: 'noun'
+      }
+    ],
+    writingTip: 'Teclea "kore ha doko no wain desu ka". En katakana o hiragana se acepta わいん.'
+  },
+  {
+    id: 'w-sent-9',
+    lesson: 3,
+    category: 'sentences',
+    difficulty: 2,
+    promptEs: 'Ahí es la sala de reuniones. (問題 3-1)',
+    contextHint: 'Usa そこ + は + かいぎしつ + です.',
+    formula: 'そこ + は + かいぎしつ + です',
+    targetJp: 'そこは 会議室です。',
+    targetKana: 'そこは かいぎしつです。',
+    targetRomaji: 'soko wa kaigishitsu desu',
+    acceptedAnswers: ['そこは会議室です', 'そこはかいぎしつです'],
+    focusParticle: 'は',
+    focusDemonstrative: 'そこ',
+    breakdown: [
+      {
+        text: 'そこは',
+        kana: 'そこは',
+        romaji: 'soko wa',
+        role: 'Lugar del oyente + は',
+        meaning: 'ahí',
+        highlight: 'demonstrative'
+      },
+      {
+        text: '会議室',
+        kana: 'かいぎしつ',
+        romaji: 'kaigishitsu',
+        role: 'Lugar',
+        meaning: 'sala de reuniones',
+        highlight: 'noun'
+      },
+      {
+        text: 'です',
+        kana: 'です',
+        romaji: 'desu',
+        role: 'Cópula cortés',
+        meaning: 'es',
+        highlight: 'copula'
+      }
+    ],
+    writingTip: 'Teclea "soko ha kaigishitsu desu". Recuerda usar は ("ha") para la partícula.'
+  },
+  {
+    id: 'w-sent-10',
+    lesson: 3,
+    category: 'sentences',
+    difficulty: 2,
+    promptEs: '¿De qué país es usted? (練習C-2 / 問題 5-4)',
+    contextHint: 'Usa おくに (o お国) + は + どちら + ですか.',
+    formula: 'おくに + は + どちら + ですか',
+    targetJp: 'お国は どちらですか。',
+    targetKana: 'おくには どちらですか。',
+    targetRomaji: 'okuni wa dochira desu ka',
+    acceptedAnswers: ['お国はどちらですか', 'おくにはどちらですか'],
+    focusParticle: 'は',
+    focusDemonstrative: 'どちら',
+    breakdown: [
+      {
+        text: 'お国',
+        kana: 'おくに',
+        romaji: 'okuni',
+        role: 'Prefijo お + País',
+        meaning: 'su país',
+        highlight: 'noun'
+      },
+      {
+        text: 'は',
+        kana: 'は',
+        romaji: 'wa (ha)',
+        role: 'Partícula de tema',
+        meaning: 'marca el tema',
+        highlight: 'particle'
+      },
+      {
+        text: 'どちらですか',
+        kana: 'どちらですか',
+        romaji: 'dochira desu ka',
+        role: 'Interrogativo cortés',
+        meaning: '¿cuál / de dónde es?',
+        highlight: 'demonstrative'
+      }
+    ],
+    writingTip: 'お国 siempre combina con どちら para preguntar el país con respeto.'
+  },
+  {
+    id: 'w-sent-11',
+    lesson: 3,
+    category: 'sentences',
+    difficulty: 3,
+    promptEs: '¿De qué es la empresa Power Electric? (問題 5-6)',
+    contextHint: 'Usa パワーでんき + は + なん + の + かいしゃ + ですか.',
+    formula: 'パワーでんき + は + なん + の + かいしゃ + ですか',
+    targetJp: 'パワー電気は 何の 会社ですか。',
+    targetKana: 'パワーでんきは なんの かいしゃですか。',
+    targetRomaji: 'pawaa denki wa nan no kaisha desu ka',
+    acceptedAnswers: [
+      'パワー電気は何の会社ですか',
+      'パワーでんきはなんのかいしゃですか',
+      'ぱわーでんきはなんのかいしゃですか'
+    ],
+    focusParticle: 'の',
+    breakdown: [
+      {
+        text: 'パワー電気は',
+        kana: 'パワーでんきは',
+        romaji: 'Pawaa Denki wa',
+        role: 'Empresa + は',
+        meaning: 'Power Electric',
+        highlight: 'noun'
+      },
+      {
+        text: '何の',
+        kana: 'なんの',
+        romaji: 'nan no',
+        role: 'Interrogativo + の',
+        meaning: 'de qué',
+        highlight: 'particle'
+      },
+      {
+        text: '会社ですか',
+        kana: 'かいしゃですか',
+        romaji: 'kaisha desu ka',
+        role: 'Empresa + Pregunta',
+        meaning: '¿es compañía?',
+        highlight: 'noun'
+      }
+    ],
+    writingTip: 'Para preguntar el rubro de una empresa se usa 何の (なんの), no どこの.'
   }
 ];
 

@@ -1599,6 +1599,13 @@ export const GRAMMAR_DATA: GrammarPoint[] = [
         breakdown: 'どこの (de qué país/fabricante) + コンピューター (computadora)'
       },
       {
+        jp: 'これは どこの コンピューターですか。……パワー電気の コンピューターです。',
+        kana: 'これは どこの コンピューターですか。……パワーでんきの コンピューターです。',
+        romaji: 'Kore wa doko no konpyuutaa desu ka. ... Pawaa Denki no konpyuutaa desu.',
+        es: '¿Cuál es el fabricante de esta computadora? ... Ha sido fabricada por Power Electric.',
+        breakdown: 'パワー電気 (empresa fabricante) + の + コンピューター'
+      },
+      {
         jp: 'それは どこの 靴ですか。……イタリアの 靴です。',
         kana: 'それは どこの くつですか。……イタリアの くつです。',
         romaji: 'Sore wa doko no kutsu desu ka. ... Itaria no kutsu desu.',
@@ -1642,6 +1649,40 @@ export const GRAMMAR_DATA: GrammarPoint[] = [
         kana: 'これは いくらですか。……にせんごひゃくえんです。',
         romaji: 'Kore wa ikura desu ka. ... Nisen gohyaku en desu.',
         es: '¿Cuánto es esto? ... Son 2.500 yenes.'
+      }
+    ]
+  },
+  {
+    id: 'g3-kosoado-table',
+    lesson: 3,
+    pattern: 'Tabla こ / そ / あ / ど (Objetos, Lugar y Dirección)',
+    title: '8. Tabla resumen de términos demostrativos こ／そ／あ／ど',
+    explanation: 'Cuadro completo de la Lección 3 (pág. 27):\n• Objetos (pronombres): これ / それ / あれ / どれ (Lección 16)\n• Objetos o personas (+ sustantivo S): このS / そのS / あのS / どのS (Lección 16)\n• Lugar: ここ / そこ / あそこ / どこ\n• Dirección / lugar (forma cortés): こちら / そちら / あちら / どちら',
+    keyRule: 'こ = cerca de mí | そ = cerca de ti | あ = lejos de ambos | ど = pregunta.',
+    examples: [
+      {
+        jp: 'これ / このS / ここ / こちら (Serie こ)',
+        kana: 'これ / このS / ここ / こちら',
+        romaji: 'kore / kono S / koko / kochira',
+        es: 'Cerca del hablante: esto / este S / aquí / por aquí (cortés).'
+      },
+      {
+        jp: 'それ / そのS / そこ / そちら (Serie そ)',
+        kana: 'それ / そのS / そこ / そちら',
+        romaji: 'sore / sono S / soko / sochira',
+        es: 'Cerca del oyente: eso / ese S / ahí / por ahí (cortés).'
+      },
+      {
+        jp: 'あれ / あのS / あそこ / あちら (Serie あ)',
+        kana: 'あれ / あのS / あそこ / あちら',
+        romaji: 'are / ano S / asoko / achira',
+        es: 'Lejos de ambos: aquello / aquel S / allí / por allí (cortés).'
+      },
+      {
+        jp: 'どれ / どのS / どこ / どちら (Serie ど)',
+        kana: 'どれ / どのS / どこ / どちら',
+        romaji: 'dore / dono S / doko / dochira',
+        es: 'Interrogativos: ¿cuál? (L16) / ¿qué S? (L16) / ¿dónde? / ¿por dónde? (cortés).'
       }
     ]
   }
@@ -1871,6 +1912,66 @@ export const SENTENCE_BUILDER_DATA: SentenceBuilderExercise[] = [
     tokens: ['これを', 'ください', 'じゃ、'],
     correctOrder: ['じゃ、', 'これを', 'ください'],
     explanation: 'Fórmula de compra en tiendas: じゃ (entonces) + これを (este) + ください (déme por favor).'
+  },
+  {
+    id: 'sb-23',
+    lesson: 3,
+    promptEs: '¿De qué país es el Sr. Santos?',
+    targetJp: 'サントスさんの お国は どちらですか。',
+    targetKana: 'サントスさん の おくに は どちら ですか',
+    tokens: ['どちらですか', 'サントスさんの', 'お国は'],
+    correctOrder: ['サントスさんの', 'お国は', 'どちらですか'],
+    explanation: '練習B-5: [Persona] の お国は どちらですか pregunta con cortesía por el país de origen.'
+  },
+  {
+    id: 'sb-24',
+    lesson: 3,
+    promptEs: '¿En qué empresa trabaja el Sr. Schmidt?',
+    targetJp: 'シュミットさんの 会社は どちらですか。',
+    targetKana: 'シュミットさん の かいしゃ は どちら ですか',
+    tokens: ['会社は', 'どちらですか', 'シュミットさんの'],
+    correctOrder: ['シュミットさんの', '会社は', 'どちらですか'],
+    explanation: '練習B-6: Para preguntar por la compañía de alguien se usa [Persona] の 会社は どちらですか.'
+  },
+  {
+    id: 'sb-25',
+    lesson: 3,
+    promptEs: '¿De dónde es este vino?',
+    targetJp: 'これは どこの ワインですか。',
+    targetKana: 'これ は どこ の ワイン ですか',
+    tokens: ['ワインですか', 'これは', 'どこの'],
+    correctOrder: ['これは', 'どこの', 'ワインですか'],
+    explanation: '練習B-7: どこの + [Producto] pregunta por el país o productor del artículo.'
+  },
+  {
+    id: 'sb-26',
+    lesson: 3,
+    promptEs: '¿Cuánto cuesta esta cámara?',
+    targetJp: 'この カメラは いくらですか。',
+    targetKana: 'この カメラ は いくら ですか',
+    tokens: ['いくらですか', 'カメラは', 'この'],
+    correctOrder: ['この', 'カメラは', 'いくらですか'],
+    explanation: '練習B-8: この + [Sustantivo] は いくらですか pregunta por el precio de un artículo cercano.'
+  },
+  {
+    id: 'sb-27',
+    lesson: 3,
+    promptEs: 'Ese bolso es mío.',
+    targetJp: 'その かばんは わたしのです。',
+    targetKana: 'その かばん は わたし の です',
+    tokens: ['わたしのです', 'かばんは', 'その'],
+    correctOrder: ['その', 'かばんは', 'わたしのです'],
+    explanation: '問題 4-2: その acompaña al sustantivo かばん y わたしのです sustituye a わたしのかばん.'
+  },
+  {
+    id: 'sb-28',
+    lesson: 3,
+    promptEs: '¿De qué es la empresa Power Electric?',
+    targetJp: 'パワー電気は 何の 会社ですか。',
+    targetKana: 'パワーでんき は なん の かいしゃ ですか',
+    tokens: ['会社ですか', 'パワー電気は', '何の'],
+    correctOrder: ['パワー電気は', '何の', '会社ですか'],
+    explanation: '問題 5-6: 何の 会社ですか pregunta por el producto o actividad principal de la empresa.'
   }
 
 ];
@@ -2070,6 +2171,71 @@ export const PARTICLE_EXERCISES: ParticleExercise[] = [
     correctParticle: 'を',
     options: ['を', 'は', 'が', 'で'],
     explanation: 'を señala el objeto que se solicita comprar o recibir (これを ください).'
+  },
+  {
+    id: 'p-16',
+    lesson: 3,
+    sentencePre: 'ミラーさん',
+    sentencePost: 'お国は どちらですか。',
+    sentencePreKana: 'ミラーさん',
+    sentencePostKana: 'おくには どちらですか。',
+    romaji: 'Miraa-san no okuni wa dochira desu ka.',
+    translation: '¿De qué país es el Sr. Miller?',
+    correctParticle: 'の',
+    options: ['の', 'は', 'も', 'を'],
+    explanation: '練習B-5: La partícula の conecta a la persona (ミラーさん) con su país (お国).'
+  },
+  {
+    id: 'p-17',
+    lesson: 3,
+    sentencePre: 'これは ドイツ',
+    sentencePost: '車です。',
+    sentencePreKana: 'これは ドイツ',
+    sentencePostKana: 'くるまです。',
+    romaji: 'Kore wa Doitsu no kuruma desu.',
+    translation: 'Esto es un automóvil de Alemania.',
+    correctParticle: 'の',
+    options: ['の', 'は', 'を', 'に'],
+    explanation: '問題 4-1: の indica el país de procedencia o fabricación del automóvil.'
+  },
+  {
+    id: 'p-18',
+    lesson: 3,
+    sentencePre: 'その かばんは わたし',
+    sentencePost: 'です。',
+    sentencePreKana: 'その かばんは わたし',
+    sentencePostKana: 'です。',
+    romaji: 'Sono kaban wa watashi no desu.',
+    translation: 'Ese bolso es mío.',
+    correctParticle: 'の',
+    options: ['の', 'は', 'も', 'か'],
+    explanation: '問題 4-2: わたしのです omite la repetición de かばん gracias a la partícula の.'
+  },
+  {
+    id: 'p-19',
+    lesson: 3,
+    sentencePre: 'パワー電気は 何',
+    sentencePost: '会社ですか。',
+    sentencePreKana: 'パワーでんきは なん',
+    sentencePostKana: 'かいしゃですか。',
+    romaji: 'Pawaa Denki wa nan no kaisha desu ka.',
+    translation: '¿De qué es la empresa Power Electric?',
+    correctParticle: 'の',
+    options: ['の', 'は', 'を', 'も'],
+    explanation: '問題 5-6: 何の 会社ですか usa の para preguntar por el rubro o producto de la compañía.'
+  },
+  {
+    id: 'p-20',
+    lesson: 3,
+    sentencePre: 'カメラ売り場',
+    sentencePost: '何階ですか。',
+    sentencePreKana: 'カメラうりば',
+    sentencePostKana: 'なんがいですか。',
+    romaji: 'Kamera uriba wa nangai desu ka.',
+    translation: '¿En qué piso está la sección de cámaras?',
+    correctParticle: 'は',
+    options: ['は', 'の', 'を', 'も'],
+    explanation: '問題 5-3: は marca el tema de la pregunta (カメラ売り場) antes de preguntar el piso (何階ですか).'
   }
 
 ];
@@ -2239,6 +2405,81 @@ export const DEMONSTRATIVE_SCENARIOS: DemonstrativeScenario[] = [
     correctAnswer: 'どちら',
     options: ['どこ', 'どちら', 'なん'],
     explanation: 'どちら es la variante refinada y cortés de どこ para indagar el país, compañía o procedencia de una persona.'
+  },
+  {
+    id: 'dem-12',
+    lesson: 3,
+    speakerLabel: 'Hablante (Tú)',
+    listenerLabel: 'Oyente (Compañero)',
+    objectName: '会議室 (Sala de reuniones)',
+    objectKana: 'かいぎしつ',
+    objectSpanish: 'Sala de reuniones',
+    distance: 'near_listener',
+    mode: 'place',
+    contextDescription: '問題 3 (1): Señalas la sala de reuniones (かいぎしつ) que queda justo detrás de tu interlocutor: "_____は 会議室です。"',
+    correctAnswer: 'そこ',
+    options: ['ここ', 'そこ', 'あそこ'],
+    explanation: 'Como la sala de reuniones está junto al oyente, se utiliza そこ.'
+  },
+  {
+    id: 'dem-13',
+    lesson: 3,
+    speakerLabel: 'Hablante (Tú)',
+    listenerLabel: 'Oyente (Amigo)',
+    objectName: 'トイレ (Baño)',
+    objectKana: 'といれ',
+    objectSpanish: 'Baño',
+    distance: 'far_both',
+    mode: 'place',
+    contextDescription: '問題 3 (2): Tú y tu compañero miran juntos hacia el fondo del pasillo donde está el letrero del baño: "_____は トイレです。"',
+    correctAnswer: 'あそこ',
+    options: ['ここ', 'そこ', 'あそこ'],
+    explanation: 'El lugar está distante tanto del hablante como del oyente, por lo que corresponde あそこ.'
+  },
+  {
+    id: 'dem-14',
+    lesson: 3,
+    speakerLabel: 'Hablante (Tú)',
+    listenerLabel: 'Oyente (Visitante)',
+    objectName: '食堂 (Comedor)',
+    objectKana: 'しょくどう',
+    objectSpanish: 'Comedor',
+    distance: 'near_speaker',
+    mode: 'place',
+    contextDescription: '問題 3 (3): Estás parado justo en la puerta del comedor (しょくどう) y se lo muestras al visitante: "_____は 食堂です。"',
+    correctAnswer: 'ここ',
+    options: ['ここ', 'そこ', 'あそこ'],
+    explanation: 'El lugar está donde se encuentra el hablante, así que se usa ここ.'
+  },
+  {
+    id: 'dem-15',
+    lesson: 3,
+    speakerLabel: 'Hablante (Tú)',
+    listenerLabel: 'Oyente (Visitante)',
+    objectName: '事務所 (Oficina)',
+    objectKana: 'じむしょ',
+    objectSpanish: 'Oficina',
+    distance: 'far_both',
+    mode: 'place',
+    contextDescription: '問題 3 (4): Están parados juntos y señalan a lo lejos el letrero 「じむしょ」: "_____は 事務所です。"',
+    correctAnswer: 'あそこ',
+    options: ['ここ', 'そこ', 'あそこ'],
+    explanation: 'Al estar lejos de ambos interlocutores, se utiliza あそこ.'
+  },
+  {
+    id: 'dem-16',
+    lesson: 3,
+    speakerLabel: 'Hablante (Tú)',
+    listenerLabel: 'Oyente (Estudiante)',
+    objectName: '教室 (Aula)',
+    objectKana: 'きょうしつ',
+    objectSpanish: 'Aula',
+    distance: 'near_listener',
+    mode: 'place',
+    contextDescription: '問題 3 (5): Señalas el aula 「きょうしつ」 ubicada justo al lado de tu interlocutor: "_____は 教室です。"',
+    correctAnswer: 'そこ',
+    options: ['ここ', 'そこ', 'あそこ'],
+    explanation: 'El aula está junto al oyente, por lo que se emplea そこ.'
   }
 
 ];
@@ -2599,6 +2840,204 @@ export const DIALOGUE_SCENARIOS: DialogueScenario[] = [
         es: 'Muchísimas gracias.'
       }
     ]
+  },
+  {
+    id: 'dia-6',
+    lesson: 3,
+    title: '練習C-1: Pedir indicaciones en un gran almacén',
+    description: 'Diálogo de la página 27 (練習C-1): preguntas por la ubicación del ascensor (エレベーター) y de la sección de bolsos (かばん売り場).',
+    lines: [
+      {
+        id: 'dia-6-1',
+        speaker: 'Cliente',
+        speakerRole: 'Buscando el ascensor',
+        jp: 'すみません。エレベーターは どこですか。',
+        kana: 'すみません。エレベーターは どこですか。',
+        romaji: 'Sumimasen. Erebeetaa wa doko desu ka.',
+        es: 'Disculpe, ¿dónde está el ascensor?'
+      },
+      {
+        id: 'dia-6-2',
+        speaker: 'Dependiente',
+        speakerRole: 'Señalando',
+        jp: 'あそこです。',
+        kana: 'あそこです。',
+        romaji: 'Asoko desu.',
+        es: 'Está allí.'
+      },
+      {
+        id: 'dia-6-3',
+        speaker: 'Cliente',
+        speakerRole: 'Agradeciendo',
+        jp: 'どうも。',
+        kana: 'どうも。',
+        romaji: 'Doumo.',
+        es: 'Gracias.'
+      },
+      {
+        id: 'dia-6-4',
+        speaker: 'Tu turno (C-1.2)',
+        speakerRole: 'Pregunta por la sección de bolsos',
+        jp: '¿Cómo preguntas dónde está la sección de bolsos (かばん売り場)?',
+        kana: '',
+        romaji: '',
+        es: '',
+        options: [
+          {
+            textJp: 'すみません。かばん売り場は どこですか。',
+            textKana: 'すみません。かばんうりばは どこですか。',
+            textEs: 'Disculpe, ¿dónde está la sección de bolsos?',
+            isCorrect: true,
+            feedback: '¡Correcto! かばん売り場 (かばんうりば) significa sección de bolsos.'
+          },
+          {
+            textJp: 'すみません。かばん売り場は いくらですか。',
+            textKana: 'すみません。かばんうりばは いくらですか。',
+            textEs: 'Disculpe, ¿cuánto cuesta la sección de bolsos?',
+            isCorrect: false,
+            feedback: 'いくら pregunta precios, no ubicaciones. Usa どこですか.'
+          }
+        ]
+      }
+    ]
+  },
+  {
+    id: 'dia-7',
+    lesson: 3,
+    title: '練習C-2: País y ciudad de origen (ドイツ・ベルリン / インドネシア・ジャカルタ)',
+    description: 'Diálogo de la página 27 (練習C-2): conversación cortés preguntando por el país (お国) y la ciudad o casa (うち).',
+    lines: [
+      {
+        id: 'dia-7-1',
+        speaker: 'Persona A',
+        speakerRole: 'Preguntando país',
+        jp: 'お国は どちらですか。',
+        kana: 'おくには どちらですか。',
+        romaji: 'Okuni wa dochira desu ka.',
+        es: '¿De qué país es usted?'
+      },
+      {
+        id: 'dia-7-2',
+        speaker: 'Persona B (1)',
+        speakerRole: 'Respondiendo (viñeta 1)',
+        jp: 'ドイツです。',
+        kana: 'ドイツです。',
+        romaji: 'Doitsu desu.',
+        es: 'De Alemania.'
+      },
+      {
+        id: 'dia-7-3',
+        speaker: 'Persona A',
+        speakerRole: 'Preguntando ciudad',
+        jp: 'うちは どちらですか。',
+        kana: 'うちは どちらですか。',
+        romaji: 'Uchi wa dochira desu ka.',
+        es: '¿Dónde queda su casa / ciudad?'
+      },
+      {
+        id: 'dia-7-4',
+        speaker: 'Tu turno (C-2.1)',
+        speakerRole: 'Responde según el mapa de la viñeta 1',
+        jp: 'El mapa señala Alemania (ドイツ) y Berlín (ベルリン). ¿Cómo respondes?',
+        kana: '',
+        romaji: '',
+        es: '',
+        options: [
+          {
+            textJp: 'ベルリンです。',
+            textKana: 'ベルリンです。',
+            textEs: 'En Berlín.',
+            isCorrect: true,
+            feedback: '¡Muy bien! En la viñeta 1 el punto del mapa corresponde a ベルリン (Berlín), y en la viñeta 2 a インドネシア / ジャカルタ.'
+          },
+          {
+            textJp: 'バンコクです。',
+            textKana: 'バンコクです。',
+            textEs: 'En Bangkok.',
+            isCorrect: false,
+            feedback: 'バンコク (Bangkok) pertenece al ejemplo de タイ (Tailandia), no a ドイツ.'
+          }
+        ]
+      },
+      {
+        id: 'dia-7-5',
+        speaker: 'Persona A',
+        speakerRole: 'Asintiendo',
+        jp: 'そうですか。',
+        kana: 'そうですか。',
+        romaji: 'Sou desu ka.',
+        es: 'Ah, ya veo.'
+      }
+    ]
+  },
+  {
+    id: 'dia-8',
+    lesson: 3,
+    title: '練習C-3: En la tienda — procedencia y precio (ネクタイ・時計)',
+    description: 'Diálogo de la página 27 (練習C-3): pregunta el origen y precio de corbatas italianas (¥7,300) y relojes suizos (¥188,000).',
+    lines: [
+      {
+        id: 'dia-8-1',
+        speaker: 'Cliente',
+        speakerRole: 'Preguntando origen',
+        jp: 'すみません。これは どこの ネクタイですか。',
+        kana: 'すみません。これは どこの ネクタイですか。',
+        romaji: 'Sumimasen. Kore wa doko no nekutai desu ka.',
+        es: 'Disculpe, ¿de dónde es esta corbata?'
+      },
+      {
+        id: 'dia-8-2',
+        speaker: 'Dependiente',
+        speakerRole: 'Viñeta 1 (Italia)',
+        jp: 'イタリアのです。',
+        kana: 'イタリアのです。',
+        romaji: 'Itaria no desu.',
+        es: 'Es de Italia.'
+      },
+      {
+        id: 'dia-8-3',
+        speaker: 'Cliente',
+        speakerRole: 'Preguntando precio',
+        jp: 'いくらですか。',
+        kana: 'いくらですか。',
+        romaji: 'Ikura desu ka.',
+        es: '¿Cuánto cuesta?'
+      },
+      {
+        id: 'dia-8-4',
+        speaker: 'Dependiente',
+        speakerRole: 'Indicando precio',
+        jp: '7,300円です。',
+        kana: 'ななせんさんびゃくえんです。',
+        romaji: 'Nanasen sanbyaku en desu.',
+        es: '7.300 yenes.'
+      },
+      {
+        id: 'dia-8-5',
+        speaker: 'Tu turno (C-3.2)',
+        speakerRole: 'Pregunta por el reloj suizo de ¥188,000',
+        jp: 'En la viñeta 2 ves relojes (時計) de Suiza (スイス) a ¥188,000. ¿Cómo preguntas por su origen?',
+        kana: '',
+        romaji: '',
+        es: '',
+        options: [
+          {
+            textJp: 'すみません。これは どこの 時計ですか。',
+            textKana: 'すみません。これは どこの とけいですか。',
+            textEs: 'Disculpe, ¿de dónde es este reloj?',
+            isCorrect: true,
+            feedback: '¡Exacto! El dependiente responderá 「スイスのです。」 y costará 「188,000円 (じゅうはちまんはっせんえん) です。」.'
+          },
+          {
+            textJp: 'すみません。時計は どちらですか。',
+            textKana: 'すみません。とけいは どちらですか。',
+            textEs: 'Disculpe, ¿por dónde están los relojes?',
+            isCorrect: false,
+            feedback: 'Eso pregunta dónde está la sección, no el país de fabricación del reloj que estás señalando.'
+          }
+        ]
+      }
+    ]
   }
 
 ];
@@ -2826,6 +3265,111 @@ export const QUIZ_QUESTIONS: QuizQuestion[] = [
     ],
     correctIndex: 0,
     explanation: '食堂 (しょくどう = comedor) + は + 地下1階 (ちかいっかい = sótano 1) + です.'
+  },
+  {
+    id: 'q-19',
+    lesson: 3,
+    type: 'grammar',
+    prompt: '問題 4-1: Completa 「（　）は ドイツの 車です。」',
+    options: ['これ', 'この', 'ここ', 'こちら'],
+    correctIndex: 0,
+    explanation: 'これ funciona como pronombre delante de は. この requiere un sustantivo inmediato y ここ indica lugar.'
+  },
+  {
+    id: 'q-20',
+    lesson: 3,
+    type: 'grammar',
+    prompt: '問題 4-2: Elige la combinación correcta: 「（　）かばんは （　）です。」',
+    options: ['それ / わたし', 'その / わたしの', 'そこ / わたしは', 'その / わたしは'],
+    correctIndex: 1,
+    explanation: 'その modifica al sustantivo かばん ("ese bolso"), y わたしの equivale a "el mío".'
+  },
+  {
+    id: 'q-21',
+    lesson: 3,
+    type: 'fill_blank',
+    prompt: '問題 4-3: Completa 「事務所は （　）です。」',
+    options: ['あれ', 'あの', 'あそこ', 'どれ'],
+    correctIndex: 2,
+    explanation: 'Para indicar dónde está un lugar (事務所) se usa el demostrativo de lugar あそこ.'
+  },
+  {
+    id: 'q-22',
+    lesson: 3,
+    type: 'fill_blank',
+    prompt: '問題 5-3: 「カメラ売り場は （　）ですか。……5階です。」',
+    options: ['どこ', '何階', 'いくら', '何'],
+    correctIndex: 1,
+    explanation: 'Al responder con un piso específico (5階です), la pregunta correspondiente es 何階 (なんがい = ¿qué piso?).'
+  },
+  {
+    id: 'q-23',
+    lesson: 3,
+    type: 'fill_blank',
+    prompt: '問題 5-6: 「パワー電気は （　）の 会社ですか。……コンピューターの 会社です。」',
+    options: ['どこ', 'だれ', '何', 'どちら'],
+    correctIndex: 2,
+    explanation: '何の 会社ですか (なんの かいしゃですか) pregunta a qué se dedica o qué fabrica la empresa.'
+  },
+  {
+    id: 'q-24',
+    lesson: 3,
+    type: 'fill_blank',
+    prompt: '問題 5-7: 「これは （　）の ワインですか。……イタリアの ワインです。」',
+    options: ['何', 'どこ', 'だれ', 'いくら'],
+    correctIndex: 1,
+    explanation: 'どこの [Producto] pregunta por el país o marca de origen.'
+  },
+  {
+    id: 'q-25',
+    lesson: 3,
+    type: 'meaning',
+    prompt: '練習B-8: ¿Cómo se lee el precio del vino francés 「3,200円」?',
+    options: ['さんせんにひゃくえん', 'さんぜんにひゃくえん', 'さんびゃくにじゅうえん', 'さんまんにひゃくえん'],
+    correctIndex: 1,
+    explanation: '3,000 se pronuncia さんぜん (sanzen) y 200 にひゃく.'
+  },
+  {
+    id: 'q-26',
+    lesson: 3,
+    type: 'meaning',
+    prompt: '練習B-8: ¿Cómo se lee el precio de la cámara japonesa 「25,800円」?',
+    options: [
+      'にまんごせんはちひゃくえん',
+      'にせんごひゃくはっぴゃくえん',
+      'にまんごせんはっぴゃくえん',
+      'にじゅうごまんはっぴゃくえん'
+    ],
+    correctIndex: 2,
+    explanation: '25,800 = 2万 (にまん) + 5千 (ごせん) + 8百 (はっぴゃく).'
+  },
+  {
+    id: 'q-27',
+    lesson: 3,
+    type: 'meaning',
+    prompt: '練習B-8: ¿Cómo se lee 「143,000円」 (precio de la computadora)?',
+    options: [
+      'いちまんよんせんさんびゃくえん',
+      'じゅうよんまんさんぜんえん',
+      'ひゃくよんじゅうさんまんえん',
+      'じゅうしまんさんせんえん'
+    ],
+    correctIndex: 1,
+    explanation: '143,000 = 14万 (じゅうよんまん) + 3千 (さんぜん).'
+  },
+  {
+    id: 'q-28',
+    lesson: 3,
+    type: 'meaning',
+    prompt: '練習B-8: ¿Cómo se lee 「4,500,000円」 (precio del automóvil alemán)?',
+    options: [
+      'よんじゅうごまんえん',
+      'しひゃくごじゅうまんえん',
+      'よんひゃくごじゅうまんえん',
+      'よんせんごひゃくまんえん'
+    ],
+    correctIndex: 2,
+    explanation: '4,500,000 = 450万 = よんひゃくごじゅうまんえん.'
   }
 
 ];

@@ -5,6 +5,7 @@ export type ActiveTab =
   | 'kana'
   | 'flashcards'
   | 'writing'
+  | 'workbook'
   | 'sentences'
   | 'particles'
   | 'demonstratives'

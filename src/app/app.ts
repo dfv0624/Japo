@@ -11,6 +11,7 @@ import { QuizComponent } from './components/quiz/quiz.component';
 import { GrammarGuideComponent } from './components/grammar-guide/grammar-guide.component';
 import { DictionaryComponent } from './components/dictionary/dictionary.component';
 import { WritingPracticeComponent } from './components/writing-practice/writing-practice.component';
+import { WorkbookPracticeComponent } from './components/workbook-practice/workbook-practice.component';
 import { StudyProgressService } from './services/study-progress.service';
 
 @Component({
@@ -21,6 +22,7 @@ import { StudyProgressService } from './services/study-progress.service';
     KanaTrainerComponent,
     FlashcardsComponent,
     WritingPracticeComponent,
+    WorkbookPracticeComponent,
     SentenceBuilderComponent,
     ParticleTrainerComponent,
     DemonstrativeTrainerComponent,

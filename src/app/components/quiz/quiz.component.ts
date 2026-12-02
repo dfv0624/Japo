@@ -114,9 +114,9 @@ import { QuizQuestion } from '../../models/japanese.models';
           <div class="results-badge">¡Examen Completado!</div>
           <h3 class="score-display">{{ score() }} / {{ filteredQuestions().length }}</h3>
           <p class="score-message">
-            @if (score() >= 9) {
+            @if (scorePercentage() >= 80) {
               ¡Sobresaliente! Has asimilado con precisión los conceptos de Minna no Nihongo.
-            } @else if (score() >= 7) {
+            } @else if (scorePercentage() >= 60) {
               ¡Muy buen trabajo! Tienes una base sólida, repasa las preguntas con error.
             } @else {
               Buen esfuerzo. Te recomendamos repasar las tarjetas de memoria y el constructor de frases.
@@ -409,6 +409,12 @@ export class QuizComponent {
 
   readonly isCurrentCorrect = computed(() => {
     return this.selectedOptionIndex() === this.currentQuestion().correctIndex;
+  });
+
+  readonly scorePercentage = computed(() => {
+    const total = this.filteredQuestions().length;
+    if (total === 0) return 0;
+    return Math.round((this.score() / total) * 100);
   });
 
   getLetter(index: number): string {

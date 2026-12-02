@@ -177,3 +177,69 @@ export interface WritingEvaluationResult {
   hintMessage: string;
 }
 
+export type WorkbookSectionId =
+  | 'renshuu-b5'
+  | 'renshuu-b6'
+  | 'renshuu-b7'
+  | 'renshuu-b8'
+  | 'renshuu-c'
+  | 'mondai-3'
+  | 'mondai-4'
+  | 'mondai-5';
+
+export interface WorkbookReferenceCard {
+  code: string;
+  title: string;
+  titleKana?: string;
+  subtitle: string;
+  detail?: string;
+  badge?: string;
+}
+
+export interface WorkbookBlank {
+  id: string;
+  label?: string;
+  options: string[];
+  correctAnswer: string;
+  altAccepted?: string[];
+}
+
+export type WorkbookSegment =
+  | { type: 'text'; text: string; kana?: string }
+  | { type: 'blank'; blankId: string };
+
+export interface WorkbookExerciseItem {
+  id: string;
+  lesson: 1 | 2 | 3;
+  sectionId: WorkbookSectionId;
+  itemNumber: string;
+  visualHint?: string;
+  promptEs: string;
+  segments: WorkbookSegment[];
+  blanks: WorkbookBlank[];
+  fullJp: string;
+  fullKana: string;
+  fullRomaji: string;
+  fullEs: string;
+  explanation: string;
+}
+
+export interface WorkbookSection {
+  id: WorkbookSectionId;
+  lesson: 1 | 2 | 3;
+  tabLabel: string;
+  badge: string;
+  title: string;
+  subtitle: string;
+  pageRef: string;
+  modelExample: {
+    jp: string;
+    kana: string;
+    romaji: string;
+    es: string;
+  };
+  referenceTableTitle?: string;
+  referenceCards?: WorkbookReferenceCard[];
+  items: WorkbookExerciseItem[];
+}
+

@@ -473,12 +473,19 @@ export class ParticleTrainerComponent {
     '食堂': 'しょくどう',
     '靴': 'くつ',
     '時計': 'とけい',
-    '見せて': 'みせて'
+    '見せて': 'みせて',
+    'お国': 'おくに',
+    '車': 'くるま',
+    '電気': 'でんき',
+    '会社': 'かいしゃ',
+    '売り場': 'うりば',
+    '何階': 'なんがい',
+    '何': 'なん'
   };
 
   private parseSegments(text: string): TextSegment[] {
     if (!text) return [];
-    const pattern = /(会社員|社員|医者|日本語|辞書|傘|本|自動車|食堂|靴|時計|見せて)/g;
+    const pattern = /(会社員|社員|医者|日本語|辞書|傘|本|自動車|食堂|靴|時計|見せて|お国|車|電気|会社|売り場|何階|何)/g;
     const parts = text.split(pattern);
     return parts.filter(p => p.length > 0).map(p => {
       const furigana = this.kanjiFuriganaMap[p];

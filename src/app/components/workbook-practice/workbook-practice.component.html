@@ -1,0 +1,221 @@
+<div class="workbook-wrapper">
+  @if (currentSection(); as sec) {
+    <div class="module-header">
+      <div>
+        <span class="badge">{{ sec.badge }} • Cuaderno de Ejercicios</span>
+        <h2 class="module-title">{{ sec.title }}</h2>
+        <p class="module-desc">{{ sec.subtitle }}</p>
+      </div>
+      <div class="progress-summary-pill" aria-live="polite">
+        <span class="page-ref">{{ sec.pageRef }}</span>
+        <span class="score-pill">{{ sectionStats().solved }} / {{ sectionStats().total }} correctos</span>
+      </div>
+    </div>
+
+    <!-- Section Selector Tabs -->
+    <div class="section-tabs" role="tablist" aria-label="Secciones del libro Lección 3">
+      @for (tab of availableSections(); track tab.id) {
+        <button
+          type="button"
+          class="section-tab-btn"
+          [class.active]="sec.id === tab.id"
+          [class.completed]="isSectionCompleted(tab)"
+          (click)="selectSection(tab.id)"
+          role="tab"
+          [attr.aria-selected]="sec.id === tab.id">
+          <span class="jp-text">{{ tab.tabLabel }}</span>
+          @if (isSectionCompleted(tab)) {
+            <span class="material-symbols-outlined check-sm" aria-hidden="true">check_circle</span>
+          }
+        </button>
+      }
+    </div>
+
+    <!-- Model Example Card -->
+    <div class="model-card">
+      <div class="model-top">
+        <span class="model-label">例 • Ejemplo modelo</span>
+        <button
+          type="button"
+          class="audio-btn"
+          (click)="speechService.speak(sec.modelExample.jp)"
+          title="Escuchar ejemplo modelo"
+          aria-label="Escuchar ejemplo modelo">
+          <span class="material-symbols-outlined">volume_up</span>
+        </button>
+      </div>
+      <div class="model-jp jp-serif">
+        {{ studyProgress.scriptMode() === 'hiragana' ? sec.modelExample.kana : sec.modelExample.jp }}
+      </div>
+      @if (studyProgress.scriptMode() === 'furigana' && sec.modelExample.kana !== sec.modelExample.jp) {
+        <div class="model-kana jp-text">{{ sec.modelExample.kana }}</div>
+      }
+      @if (studyProgress.showRomaji()) {
+        <div class="model-romaji">{{ sec.modelExample.romaji }}</div>
+      }
+      <div class="model-es">{{ sec.modelExample.es }}</div>
+    </div>
+
+    <!-- Reference Table (for 練習B-5, B-6, B-7, B-8) -->
+    @if (sec.referenceCards && sec.referenceCards.length > 0) {
+      <section class="reference-panel" [attr.aria-label]="sec.referenceTableTitle || 'Cuadro de referencia'">
+        <h3 class="reference-heading">{{ sec.referenceTableTitle }}</h3>
+        <div class="reference-grid">
+          @for (card of sec.referenceCards; track card.code) {
+            <div class="ref-card" [class.is-model]="card.badge">
+              <div class="ref-card-head">
+                <span class="ref-code">{{ card.code }}</span>
+                @if (card.badge) {
+                  <span class="ref-badge">{{ card.badge }}</span>
+                }
+              </div>
+              <div class="ref-title jp-text">{{ card.title }}</div>
+              @if (card.titleKana && studyProgress.scriptMode() === 'furigana') {
+                <div class="ref-kana jp-text">{{ card.titleKana }}</div>
+              }
+              <div class="ref-subtitle jp-text">{{ card.subtitle }}</div>
+              @if (card.detail) {
+                <div class="ref-detail jp-text">{{ card.detail }}</div>
+              }
+            </div>
+          }
+        </div>
+      </section>
+    }
+
+    <!-- Exercise Items -->
+    <div class="items-list">
+      @for (item of sec.items; track item.id) {
+        @let evalState = getEvaluation(item.id);
+        <article
+          class="exercise-card"
+          [class.is-correct]="evalState?.submitted && evalState?.isCorrect"
+          [class.is-wrong]="evalState?.submitted && !evalState?.isCorrect">
+          <div class="item-header">
+            <span class="item-number">{{ item.itemNumber }}</span>
+            <p class="item-prompt">{{ item.promptEs }}</p>
+          </div>
+
+          @if (item.visualHint) {
+            <div class="visual-hint-bar">
+              <span class="material-symbols-outlined hint-icon" aria-hidden="true">image</span>
+              <span>{{ item.visualHint }}</span>
+            </div>
+          }
+
+          <!-- Sentence with Interactive Blanks -->
+          <div class="sentence-preview jp-serif">
+            @for (seg of item.segments; track $index) {
+              @if (seg.type === 'text') {
+                <span>{{ studyProgress.scriptMode() === 'hiragana' ? (seg.kana || seg.text) : seg.text }}</span>
+              } @else {
+                @let chosen = getSelectedOption(item.id, seg.blankId);
+                <span
+                  class="blank-pill"
+                  [class.filled]="chosen !== null"
+                  [class.correct]="evalState?.submitted && evalState?.isCorrect"
+                  [class.wrong]="evalState?.submitted && !evalState?.isCorrect">
+                  {{ chosen || '？' }}
+                </span>
+              }
+            }
+          </div>
+
+          <!-- Options for each Blank -->
+          <div class="blanks-controls">
+            @for (blank of item.blanks; track blank.id; let bIdx = $index) {
+              <div class="blank-group">
+                @if (blank.label || item.blanks.length > 1) {
+                  <span class="blank-label">{{ blank.label || ('Espacio ' + (bIdx + 1)) }}:</span>
+                }
+                <div class="options-row" role="group" [attr.aria-label]="blank.label || ('Opciones espacio ' + (bIdx + 1))">
+                  @for (opt of blank.options; track opt) {
+                    <button
+                      type="button"
+                      class="option-chip jp-text"
+                      [class.selected]="getSelectedOption(item.id, blank.id) === opt"
+                      [class.correct-chip]="evalState?.submitted && getSelectedOption(item.id, blank.id) === opt && isBlankCorrect(item.id, blank)"
+                      [class.wrong-chip]="evalState?.submitted && getSelectedOption(item.id, blank.id) === opt && !isBlankCorrect(item.id, blank)"
+                      [disabled]="evalState?.submitted && evalState?.isCorrect"
+                      (click)="selectOption(item.id, blank.id, opt)">
+                      {{ opt }}
+                    </button>
+                  }
+                </div>
+              </div>
+            }
+          </div>
+
+          <!-- Action / Feedback Row -->
+          <div class="item-actions">
+            @if (!evalState?.submitted) {
+              <button
+                type="button"
+                class="btn-primary btn-sm"
+                [disabled]="!isReadyToCheck(item)"
+                (click)="checkItem(item)">
+                <span class="material-symbols-outlined">check</span>
+                Comprobar
+              </button>
+            } @else {
+              <div class="feedback-panel" [class.feedback-ok]="evalState.isCorrect" [class.feedback-err]="!evalState.isCorrect">
+                <div class="feedback-head">
+                  <span class="feedback-status">
+                    <span class="material-symbols-outlined icon-inline" aria-hidden="true">
+                      {{ evalState.isCorrect ? 'check_circle' : 'cancel' }}
+                    </span>
+                    {{ evalState.isCorrect ? '¡Correcto!' : 'Revisa tu respuesta' }}
+                  </span>
+                  <div class="feedback-btns">
+                    @if (!evalState.isCorrect) {
+                      <button type="button" class="btn-outline btn-xs" (click)="retryItem(item.id)">
+                        <span class="material-symbols-outlined">restart_alt</span>
+                        Reintentar
+                      </button>
+                    }
+                    <button
+                      type="button"
+                      class="audio-btn"
+                      (click)="speechService.speak(item.fullJp)"
+                      title="Escuchar frase completa"
+                      aria-label="Escuchar frase completa">
+                      <span class="material-symbols-outlined">volume_up</span>
+                    </button>
+                  </div>
+                </div>
+                <div class="feedback-jp jp-serif">
+                  {{ studyProgress.scriptMode() === 'hiragana' ? item.fullKana : item.fullJp }}
+                </div>
+                @if (studyProgress.showRomaji()) {
+                  <div class="feedback-romaji">{{ item.fullRomaji }}</div>
+                }
+                <div class="feedback-es">{{ item.fullEs }}</div>
+                <p class="feedback-expl">{{ item.explanation }}</p>
+              </div>
+            }
+          </div>
+        </article>
+      }
+    </div>
+
+    <div class="section-footer">
+      <button type="button" class="btn-secondary" (click)="resetCurrentSection()">
+        <span class="material-symbols-outlined">restart_alt</span>
+        Reiniciar esta sección
+      </button>
+    </div>
+  } @else {
+    <div class="empty-lesson-card">
+      <span class="badge">Ejercicios del Libro • 練習・問題</span>
+      <h2 class="empty-title">Estos ejercicios pertenecen a la Lección 3</h2>
+      <p class="empty-desc">
+        Actualmente estás filtrando por la Lección {{ studyProgress.selectedLesson() }}.
+        Cambia a la Lección 3 (o a Todas) para practicar las páginas 26–29 (練習B, 練習C y 問題 3–5).
+      </p>
+      <button type="button" class="btn-primary" (click)="switchToLessonThree()">
+        <span class="material-symbols-outlined">arrow_forward</span>
+        Ir a Lección 3
+      </button>
+    </div>
+  }
+</div>

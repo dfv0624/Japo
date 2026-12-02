@@ -86,15 +86,15 @@ import { DialogueScenario, DialogueLine } from '../../models/japanese.models';
                         <button 
                           type="button" 
                           class="dialogue-choice-btn"
-                          [class.chosen]="chosenOptionIndex() === optIdx"
-                          [class.correct]="chosenOptionIndex() === optIdx && opt.isCorrect"
-                          [class.wrong]="chosenOptionIndex() === optIdx && !opt.isCorrect"
-                          (click)="chooseOption(optIdx, opt.isCorrect)">
+                          [class.chosen]="getChosenOption(line.id) === optIdx"
+                          [class.correct]="getChosenOption(line.id) === optIdx && opt.isCorrect"
+                          [class.wrong]="getChosenOption(line.id) === optIdx && !opt.isCorrect"
+                          (click)="chooseOption(line.id, optIdx, opt.isCorrect)">
                           <span class="choice-jp jp-text">{{ studyProgress.scriptMode() === 'hiragana' ? opt.textKana : opt.textJp }}</span>
                           <span class="choice-es">{{ opt.textEs }}</span>
                         </button>
 
-                        @if (chosenOptionIndex() === optIdx) {
+                        @if (getChosenOption(line.id) === optIdx) {
                           <div class="feedback-banner" [class.feedback-good]="opt.isCorrect" [class.feedback-bad]="!opt.isCorrect">
                             <span class="material-symbols-outlined icon-inline">{{ opt.isCorrect ? 'check_circle' : 'cancel' }}</span>
                             <span>{{ opt.feedback }}</span>
@@ -386,7 +386,7 @@ export class DialogueTrainerComponent {
   protected readonly speechService = inject(SpeechService);
 
   readonly selectedScenarioIndex = signal<number>(0);
-  readonly chosenOptionIndex = signal<number | null>(null);
+  readonly chosenOptionsByLine = signal<Record<string, number>>({});
 
   readonly filteredScenarios = computed(() => {
     const lesson = this.studyProgress.selectedLesson();
@@ -403,11 +403,16 @@ export class DialogueTrainerComponent {
 
   selectScenario(idx: number): void {
     this.selectedScenarioIndex.set(idx);
-    this.chosenOptionIndex.set(null);
+    this.chosenOptionsByLine.set({});
   }
 
-  chooseOption(optIndex: number, isCorrect: boolean): void {
-    this.chosenOptionIndex.set(optIndex);
+  getChosenOption(lineId: string): number | null {
+    const val = this.chosenOptionsByLine()[lineId];
+    return val === undefined ? null : val;
+  }
+
+  chooseOption(lineId: string, optIndex: number, isCorrect: boolean): void {
+    this.chosenOptionsByLine.update(map => ({ ...map, [lineId]: optIndex }));
     this.studyProgress.recordAnswer(isCorrect);
   }
 
