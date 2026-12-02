@@ -26,7 +26,7 @@ const TABS: TabItem[] = [
   { id: 'dictionary', label: 'Vocabulario', jpLabel: '語彙リスト', icon: 'translate', category: 'fundamentos' },
 
   // Práctica Gramatical
-  { id: 'writing', label: 'Práctica de Escritura', jpLabel: '書く練習', icon: 'edit_note', category: 'practica' },
+  { id: 'writing', label: 'Escritura', jpLabel: '書く練習', icon: 'edit_note', category: 'practica' },
   { id: 'workbook', label: 'Ejercicios Libro', jpLabel: '練習・問題', icon: 'assignment', category: 'practica' },
   { id: 'sentences', label: 'Construir Frases', jpLabel: '文を作る', icon: 'reorder', category: 'practica' },
   { id: 'particles', label: 'Reto Partículas', jpLabel: '助詞マスター', icon: 'adjust', category: 'practica' },
